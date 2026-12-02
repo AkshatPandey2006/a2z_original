@@ -445,6 +445,21 @@
         .footer-link:hover { color: var(--accent); border-color: var(--accent-border); }
         .footer-link svg { width: 18px; height: 18px; }
 
+        .views {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .views[hidden] { display: none; }
+        .views svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .views b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+        .footer-link.star-link { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+        .footer-link.star-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
         /* ---------- Responsive ---------- */
         @media (max-width: 768px) {
             html { font-size: 14px; }
@@ -461,6 +476,10 @@
         <div class="title-row">
             <h1>Strivers A2Z DSA Course/Sheet</h1>
             <span class="faq-badge">FAQ</span>
+        </div>
+        <div class="views" id="views" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span><b id="viewCount">0</b> views</span>
         </div>
         <p class="intro">This course is made for people who want to learn DSA from A to Z for free in a well-organized and structured manner. The lecture quality is better than what you get in paid courses, the only thing we don't provide is doubt support, but trust me our YouTube video comments resolve that as well, we have a wonderful community of 250K+ people who engage in all of the videos.</p>
 
@@ -494,6 +513,10 @@
                 <a class="footer-link" href="https://www.linkedin.com/in/akshatpandey2006/" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
                     LinkedIn
+                </a>
+                <a class="footer-link star-link" href="https://github.com/AkshatPandey2006/a2z_original" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>
+                    Star this repo
                 </a>
             </div>
         </footer>
@@ -786,6 +809,32 @@
                 });
             });
         }
+
+        /* ---------- view counter (same approach as the portfolio) ---------- */
+        (async () => {
+            const NS = 'akshatpandey2006-a2z-original', KEY = 'visits';
+            const num = document.getElementById('viewCount');
+            const box = document.getElementById('views');
+            box.hidden = false;
+            num.textContent = '…';
+
+            const providers = [
+                { url: `https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`, read: j => j.value },
+                { url: `https://api.counterapi.dev/v1/${NS}/${KEY}/up`, read: j => j.count }
+            ];
+
+            for (const p of providers) {
+                try {
+                    const res = await fetch(p.url);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const n = p.read(await res.json());
+                    if (n == null) throw new Error('unexpected response');
+                    num.textContent = Number(n).toLocaleString('en-IN');
+                    return;
+                } catch (e) { console.warn('views counter failed:', p.url, e); }
+            }
+            num.textContent = '—';
+        })();
 
         /* ---------- boot ---------- */
         document.addEventListener('DOMContentLoaded', () => {
