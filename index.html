@@ -196,6 +196,23 @@
 
         .acc.step.completed > .acc-head .count-chip { color: var(--done); }
 
+        /* Thin green progress line for each section */
+        .mini-track {
+            height: 3px;
+            margin: -0.35rem 1.5rem 1rem;
+            background: #232323;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .acc.sub > .mini-track { margin: -0.25rem 1.25rem 0.9rem; }
+        .mini-fill {
+            height: 100%;
+            width: 0;
+            background: var(--done);
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
         /* Sub accordion (Lec N) */
         .acc.sub {
             background: var(--card-inner);
@@ -645,6 +662,7 @@
                         <span class="count-chip">0 /${topics.length}</span>
                         <span class="chev">${CHEVRON}</span>
                     </button>
+                    <div class="mini-track"><div class="mini-fill"></div></div>
                     <div class="acc-body">
                         <div class="table-wrap">
                             <table>
@@ -679,6 +697,7 @@
                         <span class="count-chip">0 /0</span>
                         <span class="chev">${CHEVRON}</span>
                     </button>
+                    <div class="mini-track"><div class="mini-fill"></div></div>
                     <div class="acc-body">${subs.map(sub => renderSubStep(step, sub)).join('')}</div>
                 </div>`;
         }
@@ -692,6 +711,8 @@
         function setCounter(accEl, done, total) {
             accEl.querySelector(':scope > .acc-head .count-chip').textContent = `${done} /${total}`;
             accEl.classList.toggle('completed', total > 0 && done === total);
+            const fill = accEl.querySelector(':scope > .mini-track > .mini-fill');
+            if (fill) fill.style.width = `${total > 0 ? (done / total) * 100 : 0}%`;
         }
 
         function refreshCounters() {
