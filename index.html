@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="darkreader-lock">
-    <title>Striver's A2Z DSA Course/Sheet</title>
+    <title>A2Z DSA Sheet – Classic UI | Side Project</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -406,6 +406,19 @@
 
         .site-footer p { margin: 0; color: var(--muted); font-size: 0.95rem; }
         .site-footer .creator { color: var(--text); font-weight: 700; }
+        .site-footer .source { margin-bottom: 0.35rem; }
+        .site-footer .disclaimer { margin-bottom: 0.75rem; font-size: 0.85rem; }
+
+        .source-link {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .source-link:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
 
         .footer-links {
             display: flex;
@@ -486,8 +499,21 @@
         </div>
 
         <footer class="site-footer">
+            <p class="source">
+                Original sheet and all resources (videos, problem links) belong to
+                <a class="source-link" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet" target="_blank" rel="noopener noreferrer">takeUforward</a>.
+            </p>
+            <p class="disclaimer">
+                This is an independent side project with a classic-style UI. It is not affiliated with or endorsed by takeUforward.
+                For the official, up-to-date sheet, visit
+                <a class="source-link" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet" target="_blank" rel="noopener noreferrer">takeUforward's A2Z DSA Sheet</a>.
+            </p>
             <p>Created by <span class="creator">Akshat Pandey</span></p>
             <div class="footer-links">
+                <a class="footer-link" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+                    Original Sheet (takeUforward)
+                </a>
                 <a class="footer-link" href="https://akshatpandeyportfolio.netlify.app/" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     Portfolio
