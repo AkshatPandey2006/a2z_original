@@ -51,41 +51,13 @@
             padding: 2.5rem 1.5rem 4rem;
         }
 
-        /* ---------- Heading ---------- */
-        .title-row { display: flex; align-items: flex-start; gap: 0.5rem; }
-
-        h1 {
-            margin: 0;
-            font-size: 2.25rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .faq-badge {
-            margin-top: 0.2rem;
-            font-size: 0.7rem;
-            color: #a78bfa;
-            border: 1px solid #5b3fa8;
-            background: rgba(124, 77, 255, 0.12);
-            padding: 0.1rem 0.6rem;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(124, 77, 255, 0.35);
-        }
-
-        .intro {
-            margin: 0.5rem 0 1.5rem;
-            font-size: 1.05rem;
-            color: #e6e6e6;
-            max-width: 1200px;
-        }
-
         /* ---------- Progress card ---------- */
         .toolbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            margin: 2rem 0 1.5rem;
+            margin: 0 0 1.5rem;
             flex-wrap: wrap;
         }
 
@@ -248,7 +220,7 @@
 
         table {
             width: 100%;
-            min-width: 860px;
+            min-width: 760px;
             border-collapse: collapse;
             table-layout: fixed;
             background: var(--cell);
@@ -288,13 +260,12 @@
         }
 
         .col-status { width: 9%; }
-        .col-problem { width: 31%; }
-        .col-article { width: 8.5%; }
-        .col-youtube { width: 8.5%; }
-        .col-practice { width: 8.5%; }
-        .col-note { width: 8%; }
-        .col-difficulty { width: 12%; }
-        .col-revision { width: 9%; }
+        .col-problem { width: 37%; }
+        .col-youtube { width: 10%; }
+        .col-practice { width: 10%; }
+        .col-note { width: 9%; }
+        .col-difficulty { width: 14%; }
+        .col-revision { width: 11%; }
 
         tr.done td.problem { color: #7bd99a; }
         tr.done td { background: rgba(34, 197, 94, 0.05); }
@@ -449,7 +420,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            margin-top: 0.6rem;
+            margin: 0 0 1rem;
             color: var(--muted);
             font-size: 0.9rem;
         }
@@ -464,7 +435,6 @@
         @media (max-width: 768px) {
             html { font-size: 14px; }
             .page { padding: 1.5rem 0.75rem 3rem; }
-            h1 { font-size: 1.7rem; }
             .acc-head { padding: 0.9rem 1rem; }
             .acc-body, .acc.sub > .acc-body { padding: 0.25rem 0.75rem 1rem; }
         }
@@ -473,15 +443,10 @@
 
 <body>
     <main class="page" id="page">
-        <div class="title-row">
-            <h1>Strivers A2Z DSA Course/Sheet</h1>
-            <span class="faq-badge">FAQ</span>
-        </div>
         <div class="views" id="views" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
             <span><b id="viewCount">0</b> views</span>
         </div>
-        <p class="intro">This course is made for people who want to learn DSA from A to Z for free in a well-organized and structured manner. The lecture quality is better than what you get in paid courses, the only thing we don't provide is doubt support, but trust me our YouTube video comments resolve that as well, we have a wonderful community of 250K+ people who engage in all of the videos.</p>
 
         <div class="toolbar">
             <div class="progress-card">
@@ -526,9 +491,9 @@
         const STORAGE_KEY = 'dsaRoadmapProgress';      // same key as before, so your progress is kept
         const REVISION_KEY = 'dsaRoadmapRevision';
         const NOTES_KEY = 'dsaRoadmapNotes';
+        const UI_KEY = 'dsaRoadmapUI';                 // open sections, revision mode, scroll position
 
         const ICONS = {
-            article: './assets/logo/post.svg',
             youtube: './assets/logo/yt.svg',
             lc: './assets/logo/lc.svg',
             gfg: './assets/logo/gfg.svg',
@@ -543,6 +508,10 @@
         let revision = {};
         let notes = {};
         let revisionMode = false;
+        let uiState = { openSteps: [], openSubs: [], revisionMode: false, scrollY: 0 };
+
+        // Keep the browser from jumping the page on its own; we restore the position ourselves.
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
         /* ---------- storage ---------- */
         function loadJSON(key) {
@@ -561,6 +530,54 @@
             } catch (e) {
                 console.error('Failed to save ' + key, e);
             }
+        }
+
+        /* ---------- UI state (so a refresh leaves the page as it was) ---------- */
+        function subKey(subEl) {
+            const stepEl = subEl.closest('.acc.step');
+            return stepEl.dataset.step + '/' + subEl.dataset.substep;
+        }
+
+        function saveUI() {
+            const container = document.getElementById('roadmap-container');
+            if (!container.querySelector('.acc.step')) return;   // nothing rendered yet
+            uiState = {
+                openSteps: Array.from(container.querySelectorAll('.acc.step.open')).map(el => el.dataset.step),
+                openSubs: Array.from(container.querySelectorAll('.acc.sub.open')).map(subKey),
+                revisionMode: revisionMode,
+                scrollY: Math.round(window.scrollY)
+            };
+            saveJSON(UI_KEY, uiState);
+        }
+
+        let scrollTimer = null;
+        function saveUISoon() {
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(saveUI, 150);
+        }
+
+        function restoreUI() {
+            const saved = loadJSON(UI_KEY);
+            uiState = Object.assign(uiState, saved);
+            const container = document.getElementById('roadmap-container');
+
+            const openSteps = new Set((uiState.openSteps || []).map(String));
+            const openSubs = new Set((uiState.openSubs || []).map(String));
+
+            container.querySelectorAll('.acc.step').forEach(stepEl => {
+                if (openSteps.has(String(stepEl.dataset.step))) stepEl.classList.add('open');
+            });
+            container.querySelectorAll('.acc.sub').forEach(subEl => {
+                if (openSubs.has(subKey(subEl))) subEl.classList.add('open');
+            });
+
+            revisionMode = !!uiState.revisionMode;
+            if (revisionMode) applyRevisionFilter();
+
+            // Restore scroll once layout has settled
+            const y = Number(uiState.scrollY) || 0;
+            window.scrollTo(0, y);
+            requestAnimationFrame(() => window.scrollTo(0, y));
         }
 
         /* ---------- helpers ---------- */
@@ -607,7 +624,6 @@
                 <tr class="${done ? 'done' : ''}" data-topic-id="${esc(topic.id)}">
                     <td><input type="checkbox" class="status-checkbox" ${done ? 'checked' : ''}></td>
                     <td class="problem" title="${esc(tagsFor(topic))}">${esc(topic.question_title)}</td>
-                    <td>${iconLink(topic.post_link, 'article', 'Article')}</td>
                     <td>${iconLink(topic.yt_link, 'youtube', 'YouTube')}</td>
                     <td>${practiceCell(topic)}</td>
                     <td><button type="button" class="note-btn ${note ? 'has-note' : ''}" title="Add note">+</button></td>
@@ -615,7 +631,7 @@
                     <td><button type="button" class="star-btn ${starred ? 'on' : ''}" title="Mark for revision">${STAR}</button></td>
                 </tr>
                 <tr class="note-row" data-note-for="${esc(topic.id)}" ${note ? '' : 'hidden'}>
-                    <td colspan="8"><textarea placeholder="Write your note here..." data-note-id="${esc(topic.id)}">${esc(note)}</textarea></td>
+                    <td colspan="7"><textarea placeholder="Write your note here..." data-note-id="${esc(topic.id)}">${esc(note)}</textarea></td>
                 </tr>`;
         }
 
@@ -633,14 +649,13 @@
                         <div class="table-wrap">
                             <table>
                                 <colgroup>
-                                    <col class="col-status"><col class="col-problem"><col class="col-article"><col class="col-youtube">
+                                    <col class="col-status"><col class="col-problem"><col class="col-youtube">
                                     <col class="col-practice"><col class="col-note"><col class="col-difficulty"><col class="col-revision">
                                 </colgroup>
                                 <thead>
                                     <tr>
                                         <th>Status</th>
                                         <th class="col-problem">Problem</th>
-                                        <th>Article</th>
                                         <th>YouTube</th>
                                         <th>Practice</th>
                                         <th>Note</th>
@@ -742,6 +757,7 @@
                 const head = event.target.closest('.acc-head');
                 if (head) {
                     head.parentElement.classList.toggle('open');
+                    saveUI();
                     return;
                 }
 
@@ -792,6 +808,7 @@
             document.getElementById('revision-btn').addEventListener('click', () => {
                 revisionMode = !revisionMode;
                 applyRevisionFilter();
+                saveUI();
             });
 
             document.getElementById('shuffle-btn').addEventListener('click', () => {
@@ -803,10 +820,19 @@
                 const step = row.closest('.acc.step');
                 if (step) step.classList.add('open');
                 if (sub) sub.classList.add('open');
+                saveUI();
                 row.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 row.querySelectorAll('td').forEach(td => {
                     td.animate([{ background: 'rgba(239,91,59,0.35)' }, { background: 'transparent' }], { duration: 1500 });
                 });
+            });
+
+            // Remember scroll position and state whenever the page is left or refreshed
+            window.addEventListener('scroll', saveUISoon, { passive: true });
+            window.addEventListener('beforeunload', saveUI);
+            window.addEventListener('pagehide', saveUI);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') saveUI();
             });
         }
 
@@ -850,6 +876,7 @@
                     notes = loadJSON(NOTES_KEY);
                     render();
                     setupEvents();
+                    restoreUI();
                 })
                 .catch(handleError);
         });
