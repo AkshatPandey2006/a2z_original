@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="darkreader-lock">
+    <title>Striver's A2Z DSA Course/Sheet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0c0c;
+            --card: #171717;
+            --card-inner: #141414;
+            --cell: #111111;
+            --border: #262626;
+            --border-soft: #202020;
+            --text: #f2f2f2;
+            --muted: #9b9b9b;
+            --accent: #ef5b3b;
+            --accent-hover: #f06a4c;
+            --accent-soft: rgba(239, 91, 59, 0.12);
+            --accent-border: #6e2f23;
+            --chip: #202020;
+            --easy-bg: rgba(34, 120, 60, 0.28);
+            --easy-fg: #4cc573;
+            --medium-bg: rgba(160, 110, 20, 0.28);
+            --medium-fg: #f1b84a;
+            --hard-bg: rgba(170, 40, 40, 0.30);
+            --hard-fg: #f06464;
+            --done: #22c55e;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { font-size: 16px; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        .page {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        /* ---------- Heading ---------- */
+        .title-row { display: flex; align-items: flex-start; gap: 0.5rem; }
+
+        h1 {
+            margin: 0;
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .faq-badge {
+            margin-top: 0.2rem;
+            font-size: 0.7rem;
+            color: #a78bfa;
+            border: 1px solid #5b3fa8;
+            background: rgba(124, 77, 255, 0.12);
+            padding: 0.1rem 0.6rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(124, 77, 255, 0.35);
+        }
+
+        .intro {
+            margin: 0.5rem 0 1.5rem;
+            font-size: 1.05rem;
+            color: #e6e6e6;
+            max-width: 1200px;
+        }
+
+        /* ---------- Progress card ---------- */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 2rem 0 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .progress-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem 1rem 1rem;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .progress-top b { color: #cfcfcf; font-weight: 600; }
+
+        .progress-pct {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #232323;
+            border-radius: 99px;
+            margin-top: 0.7rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: var(--accent);
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
+        .toolbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #8a8a8a;
+            cursor: pointer;
+        }
+
+        .icon-btn:hover { color: #fff; border-color: #3a3a3a; }
+
+        .primary-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.1rem;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover { background: var(--accent-hover); }
+
+        /* ---------- Accordions ---------- */
+        .acc {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 1.25rem;
+        }
+
+        .acc-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            padding: 1.1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .acc-title {
+            flex: 1;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .count-chip {
+            background: var(--chip);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.25rem 0.7rem;
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            white-space: nowrap;
+        }
+
+        .chev {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: var(--chip);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #cfcfcf;
+            flex-shrink: 0;
+        }
+
+        .chev svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+
+        .acc.open > .acc-head .acc-title { color: var(--accent); }
+        .acc.open > .acc-head .chev {
+            background: var(--accent-soft);
+            border-color: var(--accent-border);
+            color: var(--accent);
+        }
+        .acc.open > .acc-head .chev svg { transform: rotate(180deg); }
+
+        .acc-body { display: none; padding: 0.25rem 1.5rem 1.5rem; }
+        .acc.open > .acc-body { display: block; }
+
+        .acc.step.completed > .acc-head .count-chip { color: var(--done); }
+
+        /* Sub accordion (Lec N) */
+        .acc.sub {
+            background: var(--card-inner);
+            margin: 1.25rem 0 0;
+            border-color: var(--border-soft);
+        }
+
+        .acc.sub > .acc-head { padding: 1rem 1.25rem; }
+        .acc.sub > .acc-head .acc-title { font-size: 1rem; }
+        .acc.sub > .acc-body { padding: 0.25rem 1.5rem 1.5rem; }
+        .acc.sub.completed > .acc-head .count-chip { color: var(--done); }
+
+        /* ---------- Table ---------- */
+        .table-wrap {
+            margin-top: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            min-width: 860px;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background: var(--cell);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        tr:first-child th { border-top: none; }
+        tr > :first-child { border-left: none; }
+        tr > :last-child { border-right: none; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        th {
+            background: #0f0f0f;
+            color: #a9a9a9;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            padding: 1.1rem 0.5rem;
+            text-align: center;
+        }
+
+        th.col-problem, td.problem { text-align: left; }
+        th.col-problem { padding-left: 1rem; }
+
+        td { height: 74px; padding: 0.4rem 0.5rem; }
+
+        td.problem {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            color: #f1f1f1;
+        }
+
+        .col-status { width: 9%; }
+        .col-problem { width: 31%; }
+        .col-article { width: 8.5%; }
+        .col-youtube { width: 8.5%; }
+        .col-practice { width: 8.5%; }
+        .col-note { width: 8%; }
+        .col-difficulty { width: 12%; }
+        .col-revision { width: 9%; }
+
+        tr.done td.problem { color: #7bd99a; }
+        tr.done td { background: rgba(34, 197, 94, 0.05); }
+
+        /* Link icons */
+        .res-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.15s ease;
+        }
+        .res-link:hover { transform: scale(1.12); }
+        .res-link img { width: 26px; height: 26px; display: block; }
+
+        /* Checkbox */
+        .status-checkbox {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            background: #232323;
+            border: 1px solid #4a4a4a;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-grid;
+            place-content: center;
+            vertical-align: middle;
+        }
+
+        .status-checkbox:hover { border-color: #777; }
+
+        .status-checkbox::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: #0c0c0c;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+            transform: scale(0);
+            transition: transform 0.12s ease-in-out;
+        }
+
+        .status-checkbox:checked { background: var(--done); border-color: var(--done); }
+        .status-checkbox:checked::before { transform: scale(1); }
+
+        /* Note button */
+        .note-btn {
+            width: 40px;
+            height: 40px;
+            display: inline-grid;
+            place-items: center;
+            background: #1c1c1c;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: #f0f0f0;
+            cursor: pointer;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .note-btn:hover { background: #262626; }
+        .note-btn.has-note { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+
+        tr.note-row td { height: auto; padding: 0.75rem 1rem; background: #0e0e0e; }
+        tr.note-row[hidden] { display: none; }
+
+        tr.note-row textarea {
+            width: 100%;
+            min-height: 70px;
+            resize: vertical;
+            background: #151515;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+            font: inherit;
+            font-size: 0.95rem;
+        }
+
+        tr.note-row textarea:focus { outline: none; border-color: var(--accent-border); }
+
+        /* Difficulty pill */
+        .pill {
+            display: inline-block;
+            min-width: 98px;
+            padding: 0.55rem 1rem;
+            border-radius: 99px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .pill.easy { background: var(--easy-bg); color: var(--easy-fg); }
+        .pill.medium { background: var(--medium-bg); color: var(--medium-fg); }
+        .pill.hard { background: var(--hard-bg); color: var(--hard-fg); }
+
+        /* Revision star */
+        .star-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            color: #4a4a4a;
+            display: inline-grid;
+            place-items: center;
+        }
+        .star-btn svg { width: 30px; height: 30px; fill: transparent; stroke: currentColor; stroke-width: 1.6; }
+        .star-btn:hover { color: #7a7a7a; }
+        .star-btn.on { color: #f1b84a; }
+        .star-btn.on svg { fill: currentColor; }
+
+        /* ---------- Footer ---------- */
+        .site-footer {
+            margin-top: 3rem;
+            padding: 1.75rem 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .site-footer p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+        .site-footer .creator { color: var(--text); font-weight: 700; }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1rem;
+            background: var(--chip);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #e6e6e6;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .footer-link:hover { color: var(--accent); border-color: var(--accent-border); }
+        .footer-link svg { width: 18px; height: 18px; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 768px) {
+            html { font-size: 14px; }
+            .page { padding: 1.5rem 0.75rem 3rem; }
+            h1 { font-size: 1.7rem; }
+            .acc-head { padding: 0.9rem 1rem; }
+            .acc-body, .acc.sub > .acc-body { padding: 0.25rem 0.75rem 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page" id="page">
+        <div class="title-row">
+            <h1>Strivers A2Z DSA Course/Sheet</h1>
+            <span class="faq-badge">FAQ</span>
+        </div>
+        <p class="intro">This course is made for people who want to learn DSA from A to Z for free in a well-organized and structured manner. The lecture quality is better than what you get in paid courses, the only thing we don't provide is doubt support, but trust me our YouTube video comments resolve that as well, we have a wonderful community of 250K+ people who engage in all of the videos.</p>
+
+        <div class="toolbar">
+            <div class="progress-card">
+                <div class="progress-top">
+                    <span>Your Progress: <b id="overall-count">0/0</b></span>
+                    <span class="progress-pct" id="overall-pct">0% complete</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="overall-fill"></div></div>
+            </div>
+            <div class="toolbar-actions">
+                <button type="button" class="icon-btn" id="shuffle-btn" title="Pick a random unsolved problem">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+                </button>
+                <button type="button" class="primary-btn" id="revision-btn">Show Revision</button>
+            </div>
+        </div>
+
+        <div id="roadmap-container">
+            <p>Loading roadmap...</p>
+        </div>
+
+        <footer class="site-footer">
+            <p>Created by <span class="creator">Akshat Pandey</span></p>
+            <div class="footer-links">
+                <a class="footer-link" href="https://akshatpandeyportfolio.netlify.app/" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    Portfolio
+                </a>
+                <a class="footer-link" href="https://www.linkedin.com/in/akshatpandey2006/" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                    LinkedIn
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'dsaRoadmapProgress';      // same key as before, so your progress is kept
+        const REVISION_KEY = 'dsaRoadmapRevision';
+        const NOTES_KEY = 'dsaRoadmapNotes';
+
+        const ICONS = {
+            article: './assets/logo/post.svg',
+            youtube: './assets/logo/yt.svg',
+            lc: './assets/logo/lc.svg',
+            gfg: './assets/logo/gfg.svg',
+            cn: './assets/logo/cn.svg'
+        };
+
+        const CHEVRON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+        const STAR = `<svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>`;
+
+        let roadmapData = [];
+        let progress = {};
+        let revision = {};
+        let notes = {};
+        let revisionMode = false;
+
+        /* ---------- storage ---------- */
+        function loadJSON(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                console.error('Failed to load ' + key, e);
+                return {};
+            }
+        }
+
+        function saveJSON(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                console.error('Failed to save ' + key, e);
+            }
+        }
+
+        /* ---------- helpers ---------- */
+        function esc(s) {
+            return String(s ?? '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function iconLink(url, iconKey, label) {
+            if (!url) return '';
+            return `<a class="res-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}"><img src="${ICONS[iconKey]}" alt="${esc(label)}"></a>`;
+        }
+
+        function practiceCell(topic) {
+            // The original sheet shows a single practice icon per problem.
+            if (topic.lc_link) return iconLink(topic.lc_link, 'lc', 'LeetCode');
+            if (topic.gfg_link) return iconLink(topic.gfg_link, 'gfg', 'GeeksForGeeks');
+            if (topic.cs_link) return iconLink(topic.cs_link, 'cn', 'CodingNinjas');
+            return '';
+        }
+
+        function difficultyPill(d) {
+            const map = [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']];
+            const entry = map[d];
+            return entry ? `<span class="pill ${entry[0]}">${entry[1]}</span>` : '';
+        }
+
+        function tagsFor(topic) {
+            if (!topic.ques_topic) return '';
+            try {
+                return JSON.parse(topic.ques_topic).map(t => t.label).join(', ');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        /* ---------- rendering ---------- */
+        function renderTopicRow(topic) {
+            const done = !!progress[topic.id];
+            const starred = !!revision[topic.id];
+            const note = notes[topic.id] || '';
+            return `
+                <tr class="${done ? 'done' : ''}" data-topic-id="${esc(topic.id)}">
+                    <td><input type="checkbox" class="status-checkbox" ${done ? 'checked' : ''}></td>
+                    <td class="problem" title="${esc(tagsFor(topic))}">${esc(topic.question_title)}</td>
+                    <td>${iconLink(topic.post_link, 'article', 'Article')}</td>
+                    <td>${iconLink(topic.yt_link, 'youtube', 'YouTube')}</td>
+                    <td>${practiceCell(topic)}</td>
+                    <td><button type="button" class="note-btn ${note ? 'has-note' : ''}" title="Add note">+</button></td>
+                    <td>${difficultyPill(topic.difficulty)}</td>
+                    <td><button type="button" class="star-btn ${starred ? 'on' : ''}" title="Mark for revision">${STAR}</button></td>
+                </tr>
+                <tr class="note-row" data-note-for="${esc(topic.id)}" ${note ? '' : 'hidden'}>
+                    <td colspan="8"><textarea placeholder="Write your note here..." data-note-id="${esc(topic.id)}">${esc(note)}</textarea></td>
+                </tr>`;
+        }
+
+        function renderSubStep(step, sub) {
+            const topics = sub.topics || [];
+            const title = String(sub.sub_step_title || '').replace(/\n/g, ' ');
+            return `
+                <div class="acc sub" data-substep="${esc(sub.sub_step_no)}">
+                    <button type="button" class="acc-head">
+                        <span class="acc-title">Lec ${esc(sub.sub_step_no)}: ${esc(title)}</span>
+                        <span class="count-chip">0 /${topics.length}</span>
+                        <span class="chev">${CHEVRON}</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="table-wrap">
+                            <table>
+                                <colgroup>
+                                    <col class="col-status"><col class="col-problem"><col class="col-article"><col class="col-youtube">
+                                    <col class="col-practice"><col class="col-note"><col class="col-difficulty"><col class="col-revision">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>Status</th>
+                                        <th class="col-problem">Problem</th>
+                                        <th>Article</th>
+                                        <th>YouTube</th>
+                                        <th>Practice</th>
+                                        <th>Note</th>
+                                        <th>Difficulty</th>
+                                        <th>Revision</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${topics.map(renderTopicRow).join('')}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderStep(step) {
+            const subs = step.sub_steps || [];
+            return `
+                <div class="acc step" data-step="${esc(step.step_no)}">
+                    <button type="button" class="acc-head">
+                        <span class="acc-title">Step ${esc(step.step_no)} : ${esc(step.step_title)}</span>
+                        <span class="count-chip">0 /0</span>
+                        <span class="chev">${CHEVRON}</span>
+                    </button>
+                    <div class="acc-body">${subs.map(sub => renderSubStep(step, sub)).join('')}</div>
+                </div>`;
+        }
+
+        function render() {
+            document.getElementById('roadmap-container').innerHTML = roadmapData.map(renderStep).join('');
+            refreshCounters();
+        }
+
+        /* ---------- counters ---------- */
+        function setCounter(accEl, done, total) {
+            accEl.querySelector(':scope > .acc-head .count-chip').textContent = `${done} /${total}`;
+            accEl.classList.toggle('completed', total > 0 && done === total);
+        }
+
+        function refreshCounters() {
+            let grandTotal = 0;
+            let grandDone = 0;
+
+            document.querySelectorAll('.acc.step').forEach(stepEl => {
+                let stepTotal = 0;
+                let stepDone = 0;
+                stepEl.querySelectorAll('.acc.sub').forEach(subEl => {
+                    const boxes = subEl.querySelectorAll('tr[data-topic-id]');
+                    let done = 0;
+                    boxes.forEach(row => { if (progress[row.dataset.topicId]) done++; });
+                    setCounter(subEl, done, boxes.length);
+                    stepTotal += boxes.length;
+                    stepDone += done;
+                });
+                setCounter(stepEl, stepDone, stepTotal);
+                grandTotal += stepTotal;
+                grandDone += stepDone;
+            });
+
+            const pct = grandTotal > 0 ? Math.round((grandDone / grandTotal) * 100) : 0;
+            document.getElementById('overall-count').textContent = `${grandDone}/${grandTotal}`;
+            document.getElementById('overall-pct').textContent = `${pct}% complete`;
+            document.getElementById('overall-fill').style.width = `${grandTotal > 0 ? (grandDone / grandTotal) * 100 : 0}%`;
+        }
+
+        /* ---------- revision filter ---------- */
+        function applyRevisionFilter() {
+            const container = document.getElementById('roadmap-container');
+            const rows = container.querySelectorAll('tr[data-topic-id]');
+
+            rows.forEach(row => {
+                const noteRow = row.nextElementSibling;
+                const hide = revisionMode && !revision[row.dataset.topicId];
+                row.style.display = hide ? 'none' : '';
+                if (noteRow && noteRow.classList.contains('note-row')) {
+                    noteRow.style.display = hide ? 'none' : '';
+                }
+            });
+
+            container.querySelectorAll('.acc.sub').forEach(subEl => {
+                const anyVisible = Array.from(subEl.querySelectorAll('tr[data-topic-id]')).some(r => r.style.display !== 'none');
+                subEl.style.display = (!revisionMode || anyVisible) ? '' : 'none';
+                if (revisionMode && anyVisible) subEl.classList.add('open');
+            });
+
+            container.querySelectorAll('.acc.step').forEach(stepEl => {
+                const anyVisible = Array.from(stepEl.querySelectorAll('.acc.sub')).some(s => s.style.display !== 'none');
+                stepEl.style.display = (!revisionMode || anyVisible) ? '' : 'none';
+                if (revisionMode && anyVisible) stepEl.classList.add('open');
+            });
+
+            document.getElementById('revision-btn').textContent = revisionMode ? 'Show All' : 'Show Revision';
+        }
+
+        /* ---------- events ---------- */
+        function setupEvents() {
+            const container = document.getElementById('roadmap-container');
+
+            container.addEventListener('click', event => {
+                const head = event.target.closest('.acc-head');
+                if (head) {
+                    head.parentElement.classList.toggle('open');
+                    return;
+                }
+
+                const statusCell = event.target.closest('td:first-child');
+                const row = event.target.closest('tr[data-topic-id]');
+
+                const star = event.target.closest('.star-btn');
+                if (star && row) {
+                    const id = row.dataset.topicId;
+                    revision[id] = !revision[id];
+                    if (!revision[id]) delete revision[id];
+                    saveJSON(REVISION_KEY, revision);
+                    star.classList.toggle('on', !!revision[id]);
+                    if (revisionMode) applyRevisionFilter();
+                    return;
+                }
+
+                const noteBtn = event.target.closest('.note-btn');
+                if (noteBtn && row) {
+                    const noteRow = row.nextElementSibling;
+                    noteRow.hidden = !noteRow.hidden;
+                    if (!noteRow.hidden) noteRow.querySelector('textarea').focus();
+                    return;
+                }
+
+                if (statusCell && row && !event.target.closest('a')) {
+                    const checkbox = row.querySelector('.status-checkbox');
+                    if (event.target !== checkbox) checkbox.checked = !checkbox.checked;
+                    const id = row.dataset.topicId;
+                    progress[id] = checkbox.checked;
+                    saveJSON(STORAGE_KEY, progress);
+                    row.classList.toggle('done', checkbox.checked);
+                    refreshCounters();
+                }
+            });
+
+            container.addEventListener('input', event => {
+                const area = event.target.closest('textarea[data-note-id]');
+                if (!area) return;
+                const id = area.dataset.noteId;
+                const value = area.value.trim();
+                if (value) notes[id] = area.value; else delete notes[id];
+                saveJSON(NOTES_KEY, notes);
+                const btn = container.querySelector(`tr[data-topic-id="${CSS.escape(id)}"] .note-btn`);
+                if (btn) btn.classList.toggle('has-note', !!value);
+            });
+
+            document.getElementById('revision-btn').addEventListener('click', () => {
+                revisionMode = !revisionMode;
+                applyRevisionFilter();
+            });
+
+            document.getElementById('shuffle-btn').addEventListener('click', () => {
+                const pending = Array.from(container.querySelectorAll('tr[data-topic-id]'))
+                    .filter(r => !progress[r.dataset.topicId] && r.style.display !== 'none');
+                if (!pending.length) return;
+                const row = pending[Math.floor(Math.random() * pending.length)];
+                const sub = row.closest('.acc.sub');
+                const step = row.closest('.acc.step');
+                if (step) step.classList.add('open');
+                if (sub) sub.classList.add('open');
+                row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                row.querySelectorAll('td').forEach(td => {
+                    td.animate([{ background: 'rgba(239,91,59,0.35)' }, { background: 'transparent' }], { duration: 1500 });
+                });
+            });
+        }
+
+        /* ---------- boot ---------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('a2z.json')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok. Make sure a2z.json is in the same folder.');
+                    return response.json();
+                })
+                .then(data => {
+                    roadmapData = data;
+                    progress = loadJSON(STORAGE_KEY);
+                    revision = loadJSON(REVISION_KEY);
+                    notes = loadJSON(NOTES_KEY);
+                    render();
+                    setupEvents();
+                })
+                .catch(handleError);
+        });
+
+        function handleError(error) {
+            console.error('Error:', error);
+            document.getElementById('roadmap-container').innerHTML = `
+                <div class="acc"><div class="acc-head" style="cursor:default;display:block">
+                    <p class="acc-title">Could not load the roadmap.</p>
+                    <p>Make sure 'a2z.json' is in the same folder and that you are serving the page over http (python3 -m http.server).</p>
+                    <p><em>${esc(error.message)}</em></p>
+                </div></div>`;
+        }
+    </script>
+</body>
+
+</html>
